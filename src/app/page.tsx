@@ -2,35 +2,18 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import VideoCard from "@/components/VideoCard"
+import { allVideos } from "@/data/videos"
 
-const featuredVideos = [
-  {
-    title: "示例作品 1",
-    description: "这是一个示例视频作品，替换为你的实际视频链接。",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    tags: ["剪辑", "创意"],
-    date: "2026年1月",
-  },
-  {
-    title: "示例作品 2",
-    description: "另一个示例视频，展示你的不同风格和类型。",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    tags: ["Vlog", "旅行"],
-    date: "2025年12月",
-  },
-  {
-    title: "示例作品 3",
-    description: "第三个精选作品，展示你的专业能力。",
-    embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    tags: ["商业", "广告"],
-    date: "2025年10月",
-  },
+const featuredVideos = allVideos.slice(0, 3)
+const stats = [
+  { value: "50+", label: "视频作品" },
+  { value: "10K+", label: "总播放量" },
+  { value: "5年+", label: "创作经验" },
 ]
 
 export default function Home() {
   return (
     <div>
-      {/* Hero */}
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="container mx-auto px-4 text-center">
           <Badge variant="secondary" className="mb-4">Video Portfolio</Badge>
@@ -51,7 +34,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Videos */}
       <section className="py-16 bg-muted/50">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between mb-8">
@@ -62,28 +44,21 @@ export default function Home() {
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featuredVideos.map((video) => (
-              <VideoCard key={video.title} {...video} />
+              <VideoCard key={video.id} {...video} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Stats */}
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-3 gap-8 text-center">
-            <div>
-              <div className="text-3xl font-bold">50+</div>
-              <div className="text-sm text-muted-foreground mt-1">视频作品</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold">10K+</div>
-              <div className="text-sm text-muted-foreground mt-1">总播放量</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold">5年+</div>
-              <div className="text-sm text-muted-foreground mt-1">创作经验</div>
-            </div>
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <div className="text-3xl font-bold">{stat.value}</div>
+                <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

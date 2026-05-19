@@ -1,21 +1,15 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import type { Video } from "@/data/videos"
 
-interface VideoCardProps {
-  title: string
-  description: string
-  embedUrl: string
-  tags: string[]
-  date: string
-}
-
-export default function VideoCard({ title, description, embedUrl, tags, date }: VideoCardProps) {
+export default function VideoCard({ title, description, embedUrl, tags, date }: Video) {
   return (
     <Card className="overflow-hidden transition-all hover:shadow-lg">
       <div className="aspect-video bg-muted">
         <iframe
           src={embedUrl}
           className="w-full h-full"
+          loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           title={title}
