@@ -1,10 +1,11 @@
+"use client"
+
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import VideoCard from "@/components/VideoCard"
-import { allVideos } from "@/data/videos"
+import { useVideos } from "@/lib/videos-store"
 
-const featuredVideos = allVideos.slice(0, 3)
 const stats = [
   { value: "50+", label: "视频作品" },
   { value: "10K+", label: "总播放量" },
@@ -12,6 +13,9 @@ const stats = [
 ]
 
 export default function Home() {
+  const { videos } = useVideos()
+  const featuredVideos = videos.slice(0, 3)
+
   return (
     <div>
       <section className="relative overflow-hidden py-24 md:py-32">
@@ -47,6 +51,11 @@ export default function Home() {
               <VideoCard key={video.id} {...video} />
             ))}
           </div>
+          {featuredVideos.length === 0 && (
+            <p className="text-center text-muted-foreground py-12">
+              暂无作品，前往<a href="/videos" className="text-primary underline">作品集</a>添加
+            </p>
+          )}
         </div>
       </section>
 
